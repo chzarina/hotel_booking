@@ -1,0 +1,36 @@
+
+services:
+  web:
+    build: .
+    command: gunicorn hotel.wsgi:application --bind 0.0.0.0:8000 --workers 2
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - redis
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+  beat:
+      build: .
+      command: celery -A hotel beat -l info
+      volumes:
+        - .:/app
+      env_file:
+        - .env
+      depends_on:
+        - redis
+        
+  worker:
+    build: .
+    command: celery -A hotel worker -l info
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    depends_on:
+      - redis

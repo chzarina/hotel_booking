@@ -1,0 +1,9 @@
+import os
+from celery import Celery
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'hotel.settings')
+app = Celery('hotel')
+app.config_from_object('django.conf:settings', namespace='CELERY')
+app.autodiscover_tasks()
+
+# Optional: you can define periodic tasks in Django settings (CELERY_BEAT_SCHEDULE)

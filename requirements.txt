@@ -1,0 +1,12 @@
+Django>=4.2
+djangorestframework
+djangorestframework-simplejwt
+drf-yasg
+PyJWT
+redis
+celery
+django-redis
+django-filter
+gunicorn
+django-cors-headers
+whitenoise
