@@ -27,6 +27,7 @@ docker-compose exec web python manage.py migrate
 docker-compose exec web python manage.py createsuperuser
 ```
 5. Open API docs:
+
 - Swagger: http://localhost:8000/swagger/
 - ReDoc: http://localhost:8000/redoc/
 

@@ -59,15 +59,16 @@ SIMPLE_JWT = {
 
 # Caching with Redis
 REDIS_URL = os.getenv('REDIS_URL', 'redis://redis:6379/0')
+# settings.py ichida
 CACHES = {
-    'default': {
-        'BACKEND': 'django_redis.cache.RedisCache',
-        'LOCATION': REDIS_URL,
-        'OPTIONS': {
-            'CLIENT_CLASS': 'django_redis.client.DefaultClient',
-        }
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "unique-snowflake",
     }
 }
+
+
+        
 
 # Celery
 CELERY_BROKER_URL = REDIS_URL
