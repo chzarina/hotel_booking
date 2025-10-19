@@ -9,7 +9,7 @@ class Room(models.Model):
     type = models.CharField(max_length=10, choices=ROOM_TYPES)
     price = models.DecimalField(max_digits=8, decimal_places=2)
     is_available = models.BooleanField(default=True)
-    amenities = models.JSONField(default=list, blank=True)  # e.g. ["Wi-Fi","TV","Minibar"]
+    amenities = models.JSONField(default=list, blank=True)
 
     def __str__(self):
         return f'{self.number} - {self.name}'
@@ -48,5 +48,5 @@ class Payment(models.Model):
     reservation = models.ForeignKey(Reservation, on_delete=models.CASCADE, related_name='payments')
     amount = models.DecimalField(max_digits=10, decimal_places=2)
     paid_at = models.DateTimeField(auto_now_add=True)
-    method = models.CharField(max_length=50, default='online')  # or 'cash'
+    method = models.CharField(max_length=50, default='online')
     transaction_id = models.CharField(max_length=200, blank=True, null=True)
